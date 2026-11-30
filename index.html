@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#101827"><meta name="description" content="Aviator crash-history statistical analyser">
+<link rel="manifest" href="manifest.json"><link rel="stylesheet" href="style.css">
+<title>Aviator AI Analyser</title>
+</head>
+<body>
+<header><div class="brand">✈ AVIATOR <span>AI ANALYSER</span></div><div class="pill">STATISTICAL TOOL</div></header>
+<main>
+<section class="hero">
+  <p class="eyebrow">CRASH HISTORY • PATTERN SUMMARY</p>
+  <h1>Analyse the rounds.<br><em>Manage your risk.</em></h1>
+  <p class="muted">Record completed multipliers to explore historical patterns. This tool cannot know or guarantee the next crash point.</p>
+</section>
+<section class="panel">
+  <h2>Add completed round</h2>
+  <div class="entry"><input id="multiplier" type="number" min="1" step="0.01" placeholder="e.g. 2.45" inputmode="decimal"><button id="add">ADD ROUND</button></div>
+  <p class="hint">Enter the multiplier shown after a round has ended (minimum 1.00x).</p>
+  <div class="quick">
+    <button data-v="1.20">1.20x</button><button data-v="1.50">1.50x</button><button data-v="2.00">2.00x</button><button data-v="5.00">5.00x</button><button data-v="10.00">10.00x</button>
+  </div>
+</section>
+<section class="stats">
+  <div class="stat"><small>ROUNDS SAVED</small><strong id="count">0</strong></div>
+  <div class="stat"><small>AVERAGE</small><strong id="average">—</strong></div>
+  <div class="stat"><small>MEDIAN</small><strong id="median">—</strong></div>
+  <div class="stat"><small>HIGHEST</small><strong id="highest">—</strong></div>
+</section>
+<section class="panel">
+  <div class="sectionhead"><h2>Historical distribution</h2><button class="subtle" id="clear">CLEAR DATA</button></div>
+  <div class="bars" id="bars"><p class="muted">Add rounds to see the chart.</p></div>
+  <div class="legend"><span>Below 2x</span><span>2x–5x</span><span>Above 5x</span></div>
+  <div class="distribution" id="distribution"></div>
+</section>
+<section class="panel">
+  <h2>Risk analysis</h2>
+  <p class="muted">Select a cash-out target to see how often your recorded rounds reached it. This is historical frequency, not a forecast.</p>
+  <div class="targetrow"><label for="target">Target multiplier</label><select id="target"><option>1.30</option><option>1.50</option><option selected>2.00</option><option>3.00</option><option>5.00</option><option>10.00</option></select></div>
+  <div class="result"><strong id="hitRate">—</strong><span id="hitText">Add at least one round to calculate historical frequency.</span></div>
+  <div class="notice"><b>Remember:</b> Each round is independent. A run of low or high multipliers does not make a particular result “due”. Never stake money you cannot afford to lose.</div>
+</section>
+<section class="panel">
+  <div class="sectionhead"><h2>Recent rounds</h2><span class="muted" id="recentLabel">Newest first</span></div>
+  <ol id="history" class="history"><li class="muted">No rounds recorded yet.</li></ol>
+  <button class="export" id="export">EXPORT HISTORY (CSV)</button>
+</section>
+<footer>AVIATOR AI ANALYSER • Runs on this device • Not affiliated with any betting operator</footer>
+</main>
+<script src="app.js"></script>
+</body></html>
